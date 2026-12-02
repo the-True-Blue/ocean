@@ -63,10 +63,10 @@ const GameCarousel = ({ onSonicGameClick }) => {
     {
       id: 6,
       image: gem,
-      title: "Sonic The Hedgehog Fan Game",
+      title: "Sonic The Hedgehog Combat System",
       username: "@tempestdigital_",
       description: "Gameplay Demo in Unreal Engine",
-      details: "3D assets ripped from Sonic games!",
+      details: "Custom combat system / fan-game prototype.",
     },
   ];
 
@@ -192,7 +192,7 @@ const GameCarousel = ({ onSonicGameClick }) => {
                 {/* Info container */}
                 <div className="items-center -ml-[40px] z-10 justify-center backdrop-blur-3xl md:w-[306px] md:h-full w-[159px] h-[125px] bg-[#FFFFFF2D] border-4 border-[#FFFFFF47] rounded-4xl transition-all duration-300 hover:border-[#FFFFFF70] hover:shadow-lg hover:shadow-blue-400/10">
                   <div className="flex flex-col md:items-start h-full md:pl-12 pl-[45px]">
-                    <div className="flex flex-col h-full justify-evenly gap-3 pe-5 md:py-[24px] py-2">
+                    <div className="flex flex-col h-full justify-evenly gap-2 pe-5 md:py-[24px] py-2">
                       <div className="flex w-full gap-2 items-center">
                         <div className="flex h-fit w-fit">
                           <img
@@ -224,21 +224,21 @@ const GameCarousel = ({ onSonicGameClick }) => {
                         </h3>
                       </div>
                       <button
+                        type="button"
                         data-view-button="true"
+                        aria-label={`View ${projects[activeIndex].title}`}
                         onClick={handleViewClick}
-                        className="border-2 border-[#1F29AA] w-[38px] md:w-[88px] ms-auto cursor-pointer relative overflow-hidden transition-transform duration-150 hover:scale-105 active:scale-95 hover:shadow-md hover:shadow-blue-500/20 group"
+                        className="border-2 border-[#1F29AA] w-[56px] md:w-[88px] min-h-[24px] md:min-h-[32px] shrink-0 inline-flex items-center justify-between gap-1 px-[6px] bg-gradient-to-r from-[#1194CA] to-[#375191] ms-auto cursor-pointer relative overflow-hidden transition-transform duration-150 hover:scale-105 active:scale-95 hover:shadow-md hover:shadow-blue-500/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 group"
                       >
-                        <div className="font-rajdhani flex items-center gap-0 md:gap-3 bg-gradient-to-r px-[6px] from-[#1194CA] to-[#375191] hover:from-[#0f85b3] hover:to-[#2b4680] active:from-[#0c6f96] active:to-[#1b3672] transition-colors duration-200">
-                          <span className="font-medium text-white text-[8px] md:text-[20px]">
+                          <span className="font-rajdhani font-medium text-white text-[8px] md:text-[20px]">
                             View
                           </span>
                           <img
                             src={arrow}
-                            alt="arrow"
+                            alt=""
                             className="w-[8px] md:w-[16px] object-contain transform transition-transform duration-150 group-hover:translate-x-1"
                           />
-                        </div>
-                        <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
+                        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200"></div>
                       </button>
                     </div>
                   </div>

@@ -1,9 +1,16 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion as Motion } from "framer-motion";
 import Logo1 from "../assets/Logo1.svg";
 import formIcon from "../assets/formIcon.png";
 import hambBtn from "../assets/hambBtn.png";
 import ContactModal from "./ContactModal";
+
+const navigationLinks = [
+  { id: "game-programming", label: "Visual Scripting" },
+  { id: "real-time-vfx", label: "Real-Time VFX & Materials" },
+  { id: "3d-art", label: "3D Assets" },
+  { id: "web-design", label: "Interactive Web Animations" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,343 +18,131 @@ const Navbar = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [animationsReady, setAnimationsReady] = useState(false);
 
-  // Toggle mobile menu
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
-  const toggleModal = () => {
-    setIsModalOpen(!isModalOpen);
-  };
-
-  // Enhanced version for mobile devices
   const scrollToSection = (sectionId) => {
-    console.log("Scrolling to section:", sectionId); // For debugging
-    
-    // Small delay to ensure menu closes first
+    setIsOpen(false);
     setTimeout(() => {
       const section = document.getElementById(sectionId);
       if (section) {
-        window.scrollTo({
-          top: section.offsetTop - 75,
-          behavior: "smooth",
-        });
+        window.scrollTo({ top: section.offsetTop - 75, behavior: "smooth" });
       } else {
         console.error("Section not found:", sectionId);
       }
     }, 100);
-    
-    // Close mobile menu immediately
-    setIsOpen(false);
   };
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
     setIsOpen(false);
   };
 
-  // Handle scroll effect
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Initialize animations after component mounts
   useEffect(() => {
-    // Slight delay to ensure DOM is fully ready
-    const timer = setTimeout(() => {
-      setAnimationsReady(true);
-    }, 100);
-
+    const timer = setTimeout(() => setAnimationsReady(true), 100);
     return () => clearTimeout(timer);
   }, []);
 
-  // Animation variants - using only opacity with slower transitions
-  const logoVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { duration: 0.8, delay: 0.2 },
-    },
-  };
-
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
   const linkVariants = {
     hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { duration: 0.7 },
-    },
+    visible: { opacity: 1, transition: { duration: 0.7 } },
   };
-
-  const iconVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 2,
-        delay: 1.0,
-      },
-    },
-  };
-
-  // Direct handlers for mobile menu navigation
-  const handleGameProgrammingClick = () => scrollToSection("game-programming");
-  const handle3DArtClick = () => scrollToSection("3d-art");
-  const handleGraphicDesignClick = () => scrollToSection("graphic-design");
-  const handleVideoEditingClick = () => scrollToSection("video-editing");
-  const handleWebDesignClick = () => scrollToSection("web-design");
 
   return (
     <>
       <nav
-        className={`fixed w-full z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-blue-900/90 backdrop-blur-sm "
-            : " md:bg-transparent bg-white/[0.15] "
-        } h-[61px] md:h-[61px] ${scrolled ? "md:h-[75px]" : ""}`}
+        aria-label="Portfolio"
+        className={`fixed w-full z-50 transition-all duration-300 h-[61px] ${
+          scrolled ? "bg-blue-900/90 backdrop-blur-sm lg:h-[75px]" : "lg:bg-transparent bg-white/[0.15]"
+        }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-          {/* Desktop Navbar */}
-          <div className="hidden md:flex items-center justify-between h-full py-10">
-            <motion.div
-              className="flex-shrink-0 cursor-pointer"
-              onClick={scrollToTop}
-              initial="hidden"
-              animate={animationsReady ? "visible" : "hidden"}
-              variants={logoVariants}
-            >
-              <img
-                src={Logo1}
-                alt="logo"
-                className="w-[63px] h-[63px] object-contain"
-              />
-            </motion.div>
-
-            {/* Center Navigation Links */}
-            <motion.div
-              className="flex items-center w-full lg:mx-[112px] mx-5 justify-between font-orbitron font-[700] text-[0.25rem] lg:text-[14px] lg:space-x-8 space-x-2"
-              initial="hidden"
-              animate={animationsReady ? "visible" : "hidden"}
-              variants={staggerContainer}
-            >
-              <motion.div
-                className="text-white hover:text-blue-200 cursor-pointer"
-                onClick={() => scrollToSection("game-programming")}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-4">
+          <Motion.button
+            type="button"
+            aria-label="Back to top"
+            onClick={scrollToTop}
+            className="shrink-0 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-blue"
+            initial="hidden"
+            animate={animationsReady ? "visible" : "hidden"}
+            variants={linkVariants}
+          >
+            <img src={Logo1} alt="" className="w-9 h-9 lg:w-[63px] lg:h-[63px] object-contain" />
+          </Motion.button>
+          <Motion.div
+            className="hidden lg:flex flex-1 items-center justify-evenly gap-4 font-orbitron text-xs xl:text-sm font-bold"
+            initial="hidden"
+            animate={animationsReady ? "visible" : "hidden"}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.15 } },
+            }}
+          >
+            {navigationLinks.map((link) => (
+              <Motion.a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  scrollToSection(link.id);
+                }}
+                className="rounded py-3 text-white hover:text-blue-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-blue"
                 variants={linkVariants}
                 whileHover={{ scale: 1.05 }}
               >
-                Game Programming
-              </motion.div>
-              <motion.div
-                className="text-white hover:text-blue-200 cursor-pointer"
-                onClick={() => scrollToSection("3d-art")}
-                variants={linkVariants}
-                whileHover={{ scale: 1.05 }}
-              >
-                3D ART
-              </motion.div>
-              <motion.div
-                className="text-white hover:text-blue-200 cursor-pointer"
-                onClick={() => scrollToSection("graphic-design")}
-                variants={linkVariants}
-                whileHover={{ scale: 1.05 }}
-              >
-                Graphic Design
-              </motion.div>
-              <motion.div
-                className="text-white hover:text-blue-200 cursor-pointer"
-                onClick={() => scrollToSection("video-editing")}
-                variants={linkVariants}
-                whileHover={{ scale: 1.05 }}
-              >
-                Video Editing
-              </motion.div>
-              <motion.div
-                className="text-white hover:text-blue-200 cursor-pointer"
-                onClick={() => scrollToSection("web-design")}
-                variants={linkVariants}
-                whileHover={{ scale: 1.05 }}
-              >
-                Web Design
-              </motion.div>
-            </motion.div>
-
-            {/* Form Icon on Right */}
-            <motion.div
-              className="flex-shrink-0 w-[22.11px] h-[22.11px] border-1 border-white rounded-full flex items-center justify-center cursor-pointer"
-              onClick={toggleModal}
-              initial="hidden"
-              animate={animationsReady ? "visible" : "hidden"}
-              variants={iconVariants}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <img
-                src={formIcon}
-                alt="Contact Form"
-                className="w-[12px] h-[12px] object-contain"
-              />
-            </motion.div>
-          </div>
-
-          {/* Mobile Navbar */}
-          <div className="flex md:hidden items-center justify-between h-full">
-            <motion.div
-              className="flex-shrink-0 cursor-pointer"
-              onClick={scrollToTop}
-              style={{ display: "flex", alignItems: "center" }}
-              initial={{ opacity: 0 }}
-              animate={animationsReady ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <img
-                src={Logo1}
-                alt="logo"
-                className="w-[36px] h-[36px] object-contain"
-                style={{ display: "block" }}
-              />
-            </motion.div>
-
-            {/* Form Icon (Center) */}
-            <motion.div
-              className="flex-shrink-0 cursor-pointer"
-              onClick={toggleModal}
-              style={{ display: "flex", alignItems: "center" }}
-              initial={{ opacity: 0 }}
-              animate={animationsReady ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <img
-                src={formIcon}
-                alt="Contact Form"
-                className="w-[24px] h-[24px] object-contain"
-                style={{ display: "block" }}
-              />
-            </motion.div>
-
-            {/* Hamburger Button (Right) */}
-            <motion.div
-              className="flex-shrink-0"
-              style={{ display: "flex", alignItems: "center" }}
-              initial={{ opacity: 0 }}
-              animate={animationsReady ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.7, delay: 0.6 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <button
-                onClick={toggleMenu}
-                className="focus:outline-none"
-                style={{ display: "block" }}
-              >
-                <img
-                  src={hambBtn}
-                  alt="Menu"
-                  className="w-[24px] h-[24px] object-contain"
-                  style={{ display: "block" }}
-                />
-              </button>
-            </motion.div>
-          </div>
+                {link.label}
+              </Motion.a>
+            ))}
+          </Motion.div>
+          <Motion.button
+            type="button"
+            aria-label="Open contact form"
+            aria-haspopup="dialog"
+            onClick={() => {
+              setIsOpen(false);
+              setIsModalOpen(true);
+            }}
+            className="shrink-0 rounded-full p-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-blue"
+            initial="hidden"
+            animate={animationsReady ? "visible" : "hidden"}
+            variants={linkVariants}
+            whileTap={{ scale: 0.95 }}
+          >
+            <img src={formIcon} alt="" className="w-6 h-6 object-contain" />
+          </Motion.button>
+          <button
+            type="button"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
+            aria-controls="portfolio-mobile-menu"
+            onClick={() => setIsOpen((open) => !open)}
+            className="lg:hidden rounded p-2 focus-visible:outline-2 focus-visible:outline-light-blue"
+          >
+            <img src={hambBtn} alt="" className="w-6 h-6 object-contain" />
+          </button>
         </div>
-
-        {/* Mobile menu dropdown with direct handlers */}
-        <motion.div
-          className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden ${
-            isOpen ? "max-h-64" : "max-h-0"
-          }`}
-          animate={{
-            opacity: isOpen ? 1 : 0,
-            height: isOpen ? "auto" : 0,
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white/[0.15] backdrop-blur-sm">
-            {isOpen && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ staggerChildren: 0.15, delayChildren: 0.1 }}
+        {isOpen && (
+          <div id="portfolio-mobile-menu" className="lg:hidden bg-blue-950/95 backdrop-blur-sm p-3">
+            {navigationLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  scrollToSection(link.id);
+                }}
+                className="block rounded px-3 py-3 font-rajdhani text-lg font-semibold text-white hover:text-blue-200 focus-visible:outline-2 focus-visible:outline-light-blue"
               >
-                <motion.button
-                  className="text-white hover:text-blue-200 cursor-pointer p-2 w-full text-left"
-                  onClick={handleGameProgrammingClick}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                >
-                  Game Programming
-                </motion.button>
-                <motion.button
-                  className="text-white hover:text-blue-200 cursor-pointer p-2 w-full text-left"
-                  onClick={handle3DArtClick}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.35 }}
-                >
-                  3D ART
-                </motion.button>
-                <motion.button
-                  className="text-white hover:text-blue-200 cursor-pointer p-2 w-full text-left"
-                  onClick={handleGraphicDesignClick}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.5 }}
-                >
-                  Graphic Design
-                </motion.button>
-                <motion.button
-                  className="text-white hover:text-blue-200 cursor-pointer p-2 w-full text-left"
-                  onClick={handleVideoEditingClick}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.65 }}
-                >
-                  Video Editing
-                </motion.button>
-                <motion.button
-                  className="text-white hover:text-blue-200 cursor-pointer p-2 w-full text-left"
-                  onClick={handleWebDesignClick}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.8 }}
-                >
-                  Web Design
-                </motion.button>
-              </motion.div>
-            )}
+                {link.label}
+              </a>
+            ))}
           </div>
-        </motion.div>
+        )}
       </nav>
-
-      <ContactModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-      />
+      <ContactModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </>
   );
 };

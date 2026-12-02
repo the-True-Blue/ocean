@@ -794,6 +794,14 @@ const CarouselModal = ({ isOpen, onClose }) => {
   useEffect(() => {
     if (isOpen) {
       const scrollY = window.scrollY;
+      const previousFocus = document.activeElement;
+      const previousBodyStyles = {
+        overflow: document.body.style.overflow,
+        position: document.body.style.position,
+        width: document.body.style.width,
+        top: document.body.style.top,
+        height: document.body.style.height,
+      };
 
       document.body.style.overflow = "hidden";
       document.body.style.position = "fixed";
@@ -841,15 +849,13 @@ const CarouselModal = ({ isOpen, onClose }) => {
         }
       });
 
+      modalRef.current?.querySelector("button")?.focus({ preventScroll: true });
+
       return () => {
         const scrollY =
           parseInt((document.body.style.top || "0").replace("px", "")) * -1;
 
-        document.body.style.overflow = "";
-        document.body.style.position = "";
-        document.body.style.width = "";
-        document.body.style.height = "";
-        document.body.style.top = "";
+        Object.assign(document.body.style, previousBodyStyles);
 
         window.scrollTo(0, scrollY);
 
@@ -867,6 +873,9 @@ const CarouselModal = ({ isOpen, onClose }) => {
             element.style.zIndex = originalZValues.get(element);
           }
         });
+        if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+          previousFocus.focus({ preventScroll: true });
+        }
       };
     }
   }, [isOpen]);
@@ -912,10 +921,17 @@ const CarouselModal = ({ isOpen, onClose }) => {
         ref={modalRef}
         className="relative z-10 w-full max-w-[1280px] h-full md:h-auto max-h-[90vh] backdrop-blur-xl p-3 md:p-6 rounded-lg overflow-auto flex flex-col items-center"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && !selectedProject) {
+            event.preventDefault();
+            onClose();
+          }
+        }}
       >
         <button
           className="absolute top-4 right-4 bg-black/50 text-white rounded-full p-2 hover:bg-black/80 transition-all z-20"
           onClick={onClose}
+          aria-label="Close video collection"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

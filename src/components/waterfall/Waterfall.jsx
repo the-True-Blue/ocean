@@ -1,5 +1,4 @@
 import React, { useEffect, useRef } from "react";
-import background from "../../assets/waterfall/background.png";
 
 const Waterfall = () => {
   const textRef = useRef(null);
@@ -18,47 +17,32 @@ const Waterfall = () => {
       }
     );
 
-    if (textRef.current) {
-      observer.observe(textRef.current);
-    }
-
-    return () => {
-      if (textRef.current) {
-        observer.unobserve(textRef.current);
-      }
-    };
+    if (textRef.current) observer.observe(textRef.current);
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="w-full md:h-screen h-[750px] relative flex flex-col md:justify-end justify-center overflow-hidden">
-      <div
-        className="absolute w-full h-full bg-[length:170%_100%] bg-no-repeat bg-center md:bg-cover xl:!bg-[length:100%_100%]"
-        style={{ backgroundImage: `url(${background})` }}
-      ></div>
-
+    <div className="w-full md:h-[1355px] h-[750px] relative overflow-hidden">
       <div
         ref={textRef}
-        className="relative w-full max-w-[1359px] xl:mb-15 md:mb-10  mx-auto opacity-0 transition-opacity duration-1000 ease-in-out fade-in"
+        className="absolute top-[58%] xl:top-[74%] w-full opacity-0 transition-opacity duration-1000 ease-in-out fade-in"
       >
-        <div className="text-white flex md:flex-row md:justify-between justify-evenly items-center font-poppins font-[900]">
-          <div className="flex flex-col items-center lg:pl-25 md:pl-5">
-            <h1 className="lg:text-[98px] md:text-8xl text-[32px] tracking-[6%] leading-[44px] md:tracking-[0%] md:leading-none text-center">
-              20+
-            </h1>
-            <h2 className="lg:text-[60px] md:text-4xl text-[32px] tracking-[6%] leading-[44px] md:tracking-[0%] md:leading-none text-center">
-              Skills
+        <div className="text-white flex justify-between px-[1.5%] font-poppins font-black text-center">
+          <div className="flex w-[30%] md:w-[26%] flex-col items-center">
+            <h2 className="text-[clamp(24px,7vw,100px)] tracking-[0.05em] leading-none">
+              TECH
             </h2>
+            <p className="mt-5 md:mt-12 text-[clamp(20px,3.5vw,48px)] tracking-[0.1em] leading-none">
+              Artist
+            </p>
           </div>
-          <div className="flex flex-col items-center lg:pr-25 md:pr-5">
-            <h1 className="lg:text-[98px] md:text-7xl text-center text-[32px] tracking-[6%] leading-[44px] md:tracking-[0%] md:leading-none">
-              10+{" "}
-              <span className="md:hidden">
-                Projects <br /> Completed
-              </span>
-            </h1>
-            <h2 className="lg:text-[34px] md:text-4xl text-center hidden md:block">
-              Projects <br /> Completed
+          <div className="flex w-[30%] md:w-[26%] flex-col items-center">
+            <h2 className="text-[clamp(24px,7vw,100px)] tracking-[0.05em] leading-none">
+              VFX
             </h2>
+            <p className="mt-5 md:mt-12 text-[clamp(20px,3.5vw,48px)] tracking-[0.1em] leading-none">
+              Artist
+            </p>
           </div>
         </div>
       </div>

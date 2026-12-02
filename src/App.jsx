@@ -11,6 +11,7 @@ import Footer from "./components/Footer";
 import MidWaterfall from "./components/waterfall/MidWaterfall";
 import { artCollectionLinks } from "./components/waterfall/artCollectionLinks";
 import { BackgroundAnimationContext } from "./components/BackgroundAnimationContext";
+import waterfallBackground from "./assets/waterfall/continuous-background.png";
 
 function App() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -43,6 +44,8 @@ function App() {
       }
 
       setSelectedProject(null);
+
+      if (hash === "eforeveryone") return;
 
       setTimeout(() => {
         const section = document.getElementById(
@@ -80,20 +83,23 @@ function App() {
       <div id="graphic-design">
         <GraphicDesign />
       </div>
-      <div>
+      <div
+        className="waterfall-scene"
+        style={{ backgroundImage: `url(${waterfallBackground})` }}
+      >
         <Waterfall />
-      </div>
-      <div id="3d-art">
-        <MidWaterfall />
-      </div>
-      <div id="web-design">
-        <Waterfall2 
-          selectedProject={selectedProject} 
-          setSelectedProject={setSelectedProject}
-        />
-      </div>
-      <div id="contact">
-        <Footer />
+        <div id="3d-art">
+          <MidWaterfall />
+        </div>
+        <div id="web-design">
+          <Waterfall2
+            selectedProject={selectedProject}
+            setSelectedProject={setSelectedProject}
+          />
+        </div>
+        <div id="contact">
+          <Footer />
+        </div>
       </div>
     </BackgroundAnimationContext.Provider>
   );

@@ -1,183 +1,82 @@
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import { CircleCheck, Settings, TriangleAlert, X } from "lucide-react";
 import VideosCarousel from "./VideosCarousel";
 
 const VideosModal = ({ onClose }) => {
-  const modalRef = useRef(null);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
-    // Handle escape key to close modal
-    const handleEscKey = (event) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleEscKey);
-
-    // Save current scroll position
-    const scrollY = window.scrollY;
-
-    // Prevent body scrolling while modal is open but maintain scroll position
+    const dialog = dialogRef.current;
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement;
+    dialog.showModal();
     document.body.style.overflow = "hidden";
-    document.body.style.position = "fixed";
-    document.body.style.width = "100%";
-    document.body.style.top = `-${scrollY}px`;
-    document.body.style.height = "100%";
-
-    // Temporarily hide the navbar and other fixed elements
-    const fixedElements = document.querySelectorAll(
-      'nav, [class*="navbar"], [class*="header"], [class*="fixed"]'
-    );
-    const originalDisplayValues = new Map();
-
-    fixedElements.forEach((element) => {
-      if (
-        element !== modalRef.current &&
-        !modalRef.current?.contains(element) &&
-        // Avoid hiding elements that are part of this modal
-        !element.closest(".modal-overlay") &&
-        element.tagName.toLowerCase() !== "body" &&
-        element.tagName.toLowerCase() !== "html"
-      ) {
-        originalDisplayValues.set(element, {
-          display: element.style.display,
-          visibility: element.style.visibility,
-          zIndex: element.style.zIndex,
-        });
-
-        // Instead of hiding completely, set a very low z-index
-        element.style.zIndex = "-1";
-        element.style.visibility = "hidden";
-      }
-    });
-
-    // Handle z-index conflicts by temporarily adjusting other elements
-    const highZElements = document.querySelectorAll('[style*="z-index"]');
-    const originalZValues = new Map();
-
-    highZElements.forEach((element) => {
-      if (
-        element !== modalRef.current &&
-        !modalRef.current?.contains(element)
-      ) {
-        const zValue = window.getComputedStyle(element).zIndex;
-        if (zValue !== "auto" && parseInt(zValue) > 100) {
-          originalZValues.set(element, element.style.zIndex);
-          element.style.zIndex = "0";
-        }
-      }
-    });
-
     return () => {
-      // Cleanup on modal close
-      document.removeEventListener("keydown", handleEscKey);
-      // Get the body's top position
-      const scrollY =
-        parseInt((document.body.style.top || "0").replace("px", "")) * -1;
-
-      // Restore original body styles
-      document.body.style.overflow = "";
-      document.body.style.position = "";
-      document.body.style.width = "";
-      document.body.style.height = "";
-      document.body.style.top = "";
-
-      // Restore scroll position
-      window.scrollTo(0, scrollY);
-
-      // Restore original display values
-      fixedElements.forEach((element) => {
-        if (originalDisplayValues.has(element)) {
-          const originalValues = originalDisplayValues.get(element);
-          element.style.display = originalValues.display;
-          element.style.visibility = originalValues.visibility;
-          element.style.zIndex = originalValues.zIndex;
-        }
-      });
-
-      // Restore original z-index values
-      highZElements.forEach((element) => {
-        if (originalZValues.has(element)) {
-          element.style.zIndex = originalZValues.get(element);
-        }
-      });
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
     };
-  }, [onClose]);
+  }, []);
 
-  // Handle click outside modal content to close
-  const handleOutsideClick = (e) => {
-    if (modalRef.current && !modalRef.current.contains(e.target)) {
-      onClose();
-    }
-  };
-
-  return (
-    <div
-      className="fixed inset-0 z-[99999] flex items-center justify-center backdrop-blur-sm md:pt-10 modal-overlay"
-      onClick={handleOutsideClick}
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        touchAction: "none",
-        isolation: "isolate",
+  return createPortal(
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="sonic-combat-title"
+      className="sonic-showcase fixed inset-0 m-auto max-h-[90dvh] w-[95vw] max-w-[1100px] overflow-y-auto rounded-2xl border border-light-blue/70 p-5 text-white md:p-10"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          onClose();
+        }
+      }}
+      onClick={(event) => {
+        if (event.target !== event.currentTarget) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
       }}
     >
-      <div
-        ref={modalRef}
-        className="relative w-full bg-gradient-to-b from-blue-900/40 to-indigo-900/40 rounded-lg overflow-hidden border border-blue-500/30"
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          contain: "layout",
-          maxWidth: "95vw",
-          maxHeight: "90vh",
-          height: "auto",
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
-        {/* Close button - adjusted position */}
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onClose();
-          }}
-          className="absolute top-2 right-2 z-50 text-white p-1.5 rounded-full bg-blue-600/50 hover:bg-blue-600/70 active:bg-blue-700/60 transition-all duration-200 hover:scale-110 active:scale-95 hover:shadow-md hover:shadow-blue-500/30 active:shadow-inner"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-            className="w-5 h-5 transition-transform duration-150 hover:rotate-90"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        </button>
-
-        {/* Modal title - reduced spacing */}
-        <div className="pt-3 pb-0 px-4 text-center">
-          <h2 className="text-xl sm:text-2xl font-bold text-white font-rajdhani truncate">
-            Sonic The Hedgehog Fan Game Videos
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <p className="font-rajdhani font-semibold tracking-widest text-light-blue">
+            UNREAL ENGINE / GAMEPLAY &amp; TECHNICAL ART
+          </p>
+          <h2 id="sonic-combat-title" className="sonic-showcase__title mt-2 font-rajdhani text-2xl font-bold md:text-4xl">
+            Sonic The Hedgehog Combat System
           </h2>
         </div>
-
-        {/* VideosCarousel container - more flexible sizing */}
-        <div
-          className="flex-1 overflow-auto pb-5"
-          style={{ minHeight: "200px" }}
-        >
-          <VideosCarousel />
-        </div>
+        <button type="button" onClick={onClose} aria-label="Close Sonic combat showcase" autoFocus className="shrink-0 rounded-full border border-light-blue/50 p-2 text-light-blue hover:bg-cyan-400/20 focus-visible:outline-2 focus-visible:outline-offset-4">
+          <X aria-hidden="true" />
+        </button>
       </div>
-    </div>
+      <VideosCarousel />
+      <div className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-3">
+        <article className="sonic-showcase__card sonic-showcase__card--problem rounded-xl border border-yellow-300/60 p-5">
+          <h3 className="flex items-center gap-3 font-orbitron font-bold text-light-blue"><TriangleAlert size={22} aria-hidden="true" />Problem</h3>
+          <p className="mt-4 font-rajdhani text-lg">Fast-paced combat needs clear visual feedback so players can follow the action.</p>
+        </article>
+        <article className="sonic-showcase__card sonic-showcase__card--action rounded-xl border border-fuchsia-400/60 p-5">
+          <h3 className="flex items-center gap-3 font-orbitron font-bold text-blue-300"><Settings size={22} aria-hidden="true" />Action</h3>
+          <p className="mt-4 font-rajdhani text-lg">I built a custom combat system in Unreal Engine, connecting game mechanics with the visual player experience.</p>
+        </article>
+        <article className="sonic-showcase__card sonic-showcase__card--result rounded-xl border border-rose-400/60 p-5">
+          <h3 className="flex items-center gap-3 font-orbitron font-bold text-purple-300"><CircleCheck size={22} aria-hidden="true" />Result</h3>
+          <p className="mt-4 font-rajdhani text-lg">The gameplay videos show the combat prototype in action, from the overall demo to a closer look at its mechanics.</p>
+        </article>
+      </div>
+      <p className="mx-auto mt-6 max-w-4xl text-center font-rajdhani text-sm text-blue-100">
+        Fan-game prototype. Sonic the Hedgehog belongs to SEGA; third-party game
+        assets are not presented as my original work.
+      </p>
+    </dialog>,
+    document.body
   );
 };
 

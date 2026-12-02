@@ -73,7 +73,7 @@ const AboutModal = ({ isOpen, onClose, onOpenVideo, onOpenDemoReel }) => {
         {/* Modal container */}
         <div
           ref={modalRef}
-          className="relative min-h-full flex flex-col items-center md:justify-center px-4 pt-16 md:pt-10 pb-28 md:pb-32"
+          className="about-modal-enter relative min-h-full flex flex-col items-center md:justify-center px-4 pt-16 md:pt-10 pb-28 md:pb-32"
         >
           {/* Close button - top of modal */}
           <div className="w-full max-w-[1212px] flex justify-end px-10 md:px-0 mb-2">
@@ -88,6 +88,7 @@ const AboutModal = ({ isOpen, onClose, onOpenVideo, onOpenDemoReel }) => {
           </div>
 
           {/* Featured Video - Desktop */}
+          <h2 className="hidden md:block mb-5 font-orbitron text-2xl font-bold text-white">Featured Work</h2>
           {/* Gradient border wrapper */}
           <div className="hidden md:block relative w-full lg:max-w-[1000px] max-w-[700px] mb-20 rounded-xl p-[1px] border-teal-300 border">
             {/* Featured badge */}
@@ -497,6 +498,7 @@ My goal is to keep pushing how art and engineering elevate each other, and my mi
           </div>
 
           {/* Featured Video - Mobile */}
+          <h2 className="md:hidden mb-4 font-orbitron text-lg font-bold text-white">Featured Work</h2>
           {/* Gradient border wrapper */}
           <div
             className="md:hidden relative w-[85vw] max-w-[320px] mb-3 rounded-xl p-[1px]"
@@ -854,24 +856,20 @@ My goal is to keep pushing how art and engineering elevate each other, and my mi
 
               <div className="font-inter ml-[90px] pb-[16px] pt-[12px] px-[14px] text-white about-me-border bg-linear-to-b from-[#53b1ba] via-[#1f8aa8] to-[#274f79]">
                 <h1 className="text-[16px] font-[800] ps-5">About Me</h1>
-                <p className="text-[8px] font-[400] leading-relaxed mt-1 ps-5">
+                <p className="text-xs font-[400] leading-relaxed mt-1 ps-5">
                   Hey guys! I'm Dominique, but you can call me Dom for short. If
                   it wasn't obvious already, I love the ocean, I love blue and I
                   am obsessed with Sonic The Hedgehog. Something as simple as
                   the color blue and a hedgehog is why I'm a game developer
-                  today. I am a 3D artist and game programmer. Outside of game
-                  development, I'm a software developer, primarily in front-end
-                  development and UX design. In addition to that, I am also a
-                  video editor and I take pride in making engaging edits of my
-                  work and my life. My creative expression in the game dev
-                  environment enables me to fully drive the player experience. I
-                  love constrcuting maps for video games. Open-world or not, a
-                  map with depth in a game is what tells a complete story. I can
-                  visualize anything in seconds with the patience to actually
-                  code it. Whether it's designing immsersive game environments
-                  with VFX in Unreal Engine, modeling stylized 3D assets in Maya
-                  with Substance or ZBrush, or program game mechanics that make
-                  you think outside the box, it's all done in one house!
+                  today. My path as a Technical Artist brings together gameplay
+                  programming and 3D art. I love building combat and exploration
+                  systems, water shaders, and special VFX. Through shaders,
+                  lighting, motion, and visual effects, I connect art and
+                  engineering to shape how a game communicates with its players.
+                  My mission is inclusive game development, where accessibility
+                  is never an afterthought and everyone can experience the magic
+                  of play. Video editing, graphic design, and front-end development
+                  support that creative practice.
                 </p>
                 <a
                   href="#demo-reel"

@@ -1,5 +1,39 @@
 @import "tailwindcss";
 
+body {
+  background-color: #000677;
+}
+
+* {
+  scrollbar-color: #269caa #06132e;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: #06132e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #269caa;
+  border: 3px solid #06132e;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #08e9fc;
+}
+
+@media (forced-colors: active) {
+  * {
+    scrollbar-color: auto;
+  }
+}
+
 @theme {
   /* Fonts */
   --font-spartan: "League Spartan", sans-serif;
@@ -16,6 +50,27 @@
 
   --text-shadow-blue: 2px 2px 4px rgba(0, 0, 0, 0.5);
   --text-tiny: 8px;
+}
+
+@keyframes about-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.about-modal-enter {
+  animation: about-modal-enter 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-modal-enter {
+    animation: none;
+  }
 }
 
 /* About modal featured video: contain + black bars only in fullscreen */

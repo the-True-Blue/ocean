@@ -4,9 +4,7 @@ import { useInView } from "react-intersection-observer";
 import instagramIcon from "../assets/footer/instagram.svg";
 import linkedinIcon from "../assets/footer/linkedin.svg";
 import tiktokIcon from "../assets/footer/tiktok.svg";
-import fiverIcon from "../assets/footer/Fiverr.png";
-import background from "../assets/footer/background.png";
-import backgroundMobile from "../assets/footer/background_mobile.png";
+import githubIcon from "../assets/footer/github.svg";
 
 const Footer = () => {
   // Animation controls
@@ -100,12 +98,6 @@ const Footer = () => {
 
   return (
     <div id="footer" className="w-full h-[400px] md:h-[750px] relative">
-      {/* Desktop Background */}
-      <div
-        className="absolute w-full h-full bg-[length:125%_100%] bg-no-repeat md:!bg-[length:100%_100%]"
-        style={{ backgroundImage: `url(${background})` }}
-      ></div>
-
       <div className="absolute pt-[15px] ps-[17px] md:pt-20">
         <motion.div
           ref={titleRef}
@@ -118,6 +110,9 @@ const Footer = () => {
           <h1 className="text-[16px] md:text-[20px]">
             with <span className="text-[36px] md:text-[40px]">TEMPEST</span>
           </h1>
+          <p className="font-rajdhani text-[16px] md:text-[22px] font-semibold text-cyan-100 [text-shadow:none]">
+            Technical Artist / VFX &amp; Materials
+          </p>
           <motion.div
             ref={socialIconsRef}
             initial="hidden"
@@ -184,16 +179,19 @@ const Footer = () => {
               className="bg-white/15 hover:bg-white/25 h-full rounded-full p-3 transition-all duration-300 hover:shadow-glow transform hover:scale-110 cursor-pointer"
             >
               <a
-                href="https://www.fiverr.com/lexyblue3456"
+                href="https://github.com/the-True-Blue"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block"
+                aria-label="GitHub"
               >
-                <img
-                  src={fiverIcon}
-                  alt="tiktok-icon"
-                  className="md:w-[33px] w-[15px] transition-transform duration-300"
-                />
+                <span className="block h-[15px] w-[15px] md:h-[33px] md:w-[33px]">
+                  <img
+                    src={githubIcon}
+                    alt=""
+                    className="h-[58px] w-[58px] max-w-none origin-top-left scale-[0.2586] md:scale-[0.569] transition-transform duration-300"
+                  />
+                </span>
               </a>
             </motion.div>
           </motion.div>
@@ -206,10 +204,7 @@ const Footer = () => {
         variants={copyrightVariant}
         className="absolute font-inter font-[400] md:text-[15px] text-[8px] text-white bottom-8 text-center w-full drop-shadow-[0_4px_4px_rgba(0,0,0,1)]"
       >
-        © 2025 Designed by Tempest Digital, All rights reserved. <br />
-        <a href="https://www.crixiumdigital.com/en/" target="_blank" rel="noopener noreferrer">
-          Developed by <span className="hover:text-black">CrixiumDigital</span>{" "}
-        </a>
+        © 2025 Designed by Tempest Digital, All rights reserved.
       </motion.h2>
     </div>
   );

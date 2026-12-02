@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import React from "react";
 import { motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -7,14 +7,18 @@ import ExploreBtn from "../ExploreBtn";
 import AboutModal from "./AboutModal";
 import VideoModal from "./VideoModal";
 import DemoReelModal from "./DemoReelModal";
+import FeaturedEvent from "../FeaturedEvent";
 
 const Hero = ({ onViewerOpenChange }) => {
   // Separate states for each modal
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
   const [isDemoReelOpen, setIsDemoReelOpen] = useState(false);
+  const [isFeaturedEventOpen, setIsFeaturedEventOpen] = useState(false);
+  const eventReturnUrl = useRef(null);
+  const demoReelReturnUrl = useRef(null);
   const videoSrc = "https://www.youtube.com/embed/your-video-id";
-  const isViewerOpen = isAboutModalOpen || isVideoModalOpen || isDemoReelOpen;
+  const isViewerOpen = isAboutModalOpen || isVideoModalOpen || isDemoReelOpen || isFeaturedEventOpen;
 
   useEffect(() => {
     onViewerOpenChange(isViewerOpen);
@@ -101,10 +105,15 @@ const Hero = ({ onViewerOpenChange }) => {
 
   // Keep the About viewer synchronized with direct links and browser history.
   useEffect(() => {
-    const handleAboutNavigation = () => {
+    const handleAboutNavigation = (event) => {
       const hash = window.location.hash;
+      if (hash === "#demo-reel" && event?.oldURL) {
+        const previousUrl = new URL(event.oldURL);
+        demoReelReturnUrl.current = previousUrl.pathname + previousUrl.search + previousUrl.hash;
+      }
       setIsAboutModalOpen(hash === "#about" || hash === "#demo-reel");
       setIsDemoReelOpen(hash === "#demo-reel");
+      setIsFeaturedEventOpen(hash === "#eforeveryone");
       setIsVideoModalOpen(false);
     };
 
@@ -122,6 +131,7 @@ const Hero = ({ onViewerOpenChange }) => {
     setIsAboutModalOpen(true);
     setIsVideoModalOpen(false);
     setIsDemoReelOpen(false);
+    setIsFeaturedEventOpen(false);
     window.history.replaceState(null, "", "#about");
   };
 
@@ -141,13 +151,32 @@ const Hero = ({ onViewerOpenChange }) => {
 
   const openDemoReel = (event) => {
     event.preventDefault();
+    demoReelReturnUrl.current = window.location.pathname + window.location.search + window.location.hash;
     setIsDemoReelOpen(true);
     window.history.pushState(null, "", "#demo-reel");
   };
 
   const closeDemoReel = useCallback(() => {
     setIsDemoReelOpen(false);
-    window.history.replaceState(null, "", "#about");
+    const returnUrl = demoReelReturnUrl.current || "#about";
+    setIsAboutModalOpen(new URL(returnUrl, window.location.href).hash === "#about");
+    window.history.replaceState(null, "", returnUrl);
+    demoReelReturnUrl.current = null;
+  }, []);
+
+  const openFeaturedEvent = (event) => {
+    event.preventDefault();
+    eventReturnUrl.current = window.location.pathname + window.location.search + window.location.hash;
+    window.history.pushState(null, "", "#eforeveryone");
+    setIsAboutModalOpen(false);
+    setIsVideoModalOpen(false);
+    setIsDemoReelOpen(false);
+    setIsFeaturedEventOpen(true);
+  };
+
+  const closeFeaturedEvent = useCallback(() => {
+    setIsFeaturedEventOpen(false);
+    window.history.replaceState(null, "", eventReturnUrl.current || window.location.pathname + window.location.search);
   }, []);
 
   return (
@@ -174,7 +203,7 @@ const Hero = ({ onViewerOpenChange }) => {
           initial="hidden"
           animate={titleControls}
           variants={titleVariant}
-          className="text-[36px] md:text-[55px] font-spartan font-600 mb-0 mt-[257px] md:mt-[230px]"
+          className="text-[36px] md:text-[55px] font-spartan font-semibold tracking-[0.42em] indent-[0.42em] mb-0 mt-[257px] md:mt-[230px]"
           style={{
             background:
               "linear-gradient(272.38deg, #FFFFFF 46.06%, #A9EAFA 81.53%)",
@@ -183,7 +212,7 @@ const Hero = ({ onViewerOpenChange }) => {
             backgroundClip: "text",
           }}
         >
-          WELCOME
+          WATER
         </motion.h1>
         <motion.div
           ref={buttonRef}
@@ -197,6 +226,14 @@ const Hero = ({ onViewerOpenChange }) => {
             onClick={openAboutModal}
           />
         </motion.div>
+        <a
+          href="#eforeveryone"
+          onClick={openFeaturedEvent}
+          aria-haspopup="dialog"
+          className="mt-3 rounded-full border border-light-blue/40 bg-[#040e27]/80 px-5 py-3 text-center font-rajdhani text-sm font-bold tracking-wide text-light-blue hover:border-light-blue hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-blue"
+        >
+          Featured Event: Accessibility at NYU Game Center &rarr;
+        </a>
       </div>
 
       {/* About Me Modal */}
@@ -216,6 +253,10 @@ const Hero = ({ onViewerOpenChange }) => {
 
       {isDemoReelOpen && (
         <DemoReelModal onClose={closeDemoReel} />
+      )}
+
+      {isFeaturedEventOpen && (
+        <FeaturedEvent onClose={closeFeaturedEvent} />
       )}
 
       {/* CSS for stars */}

@@ -445,7 +445,7 @@ const ArtCollectionCarousel = () => {
           variants={titleVariant}
           className="order-2 md:order-0 text-2xl lg:text-[40px] font-orbitron font-[900] text-white [text-shadow:_8px_12px_4px_rgba(0,0,0,1)] drop-shadow-xl"
         >
-          3D ART Collection
+          3D Assets &amp; Environments
         </motion.h2>
         <motion.p
           ref={subtitleRef}

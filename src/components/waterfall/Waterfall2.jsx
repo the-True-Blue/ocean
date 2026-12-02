@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion as Motion, useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import rocket from "../../assets/waterfall2/rocket.png";
 import telescope from "../../assets/waterfall2/telescope.png";
-import background from "../../assets/waterfall2/background.png";
 import StarryNight from "../projects/StarryNight";
 import AnimatedComic from "../projects/AnimatedComic";
 
@@ -111,38 +110,31 @@ const Waterfall2 = ({ selectedProject: externalSelectedProject, setSelectedProje
 
   return (
     <div className="w-full md:h-[1260px] h-[800px] relative overflow-hidden">
-      <div
-        className="absolute w-full h-full bg-no-repeat md:bg-cover bg-[length:125%_100%] xl:bg-[length:100%_100%]
-                     md:w-full md:right-0 
-                     sm:right-[-20%]"
-        style={{ backgroundImage: `url(${background})` }}
-      ></div>
-
       {/* Stars overlay similar to GraphicDesign */}
-      <motion.div
+      <Motion.div
         initial="hidden"
         animate="visible"
         variants={starsVariant}
         className="absolute inset-0 w-full h-full stars-background pointer-events-none"
         style={{ zIndex: 1 }}
-      ></motion.div>
+      ></Motion.div>
 
       {/* Content */}
       <div className="relative z-10 h-full">
         {/* Web Design Projects Heading - Repositioned */}
-        <motion.h2
+        <Motion.h2
           ref={titleRef}
           initial="hidden"
           animate={titleControls}
           variants={titleVariant}
           className="font-orbitron md:text-[40px] text-3xl text-nowrap text-center right-1/2 translate-x-1/2 md:translate-x-0 font-bold text-white absolute top-10 md:top-[100px] md:right-[40px] z-20 [text-shadow:_8px_12px_4px_rgba(0,0,0,1)] drop-shadow-xl"
         >
-          Web Design <br className="md:hidden" /> Projects
-        </motion.h2>
+          Interactive Web <br className="md:hidden" /> Animations
+        </Motion.h2>
 
         <div className="flex flex-col items-center md:block h-full">
           {/* Cards Container  */}
-          <motion.div
+          <Motion.div
             ref={cardsRef}
             initial="hidden"
             animate={cardsControls}
@@ -151,7 +143,7 @@ const Waterfall2 = ({ selectedProject: externalSelectedProject, setSelectedProje
           >
             <div className="relative w-82 max-w-md md:w-[483px] h-[510px] md:h-[647px] px-4 md:px-0">
               {/* Telescope Card */}
-              <motion.div
+              <Motion.div
                 variants={cardVariant}
                 custom={1}
                 className={`absolute ${
@@ -180,35 +172,39 @@ const Waterfall2 = ({ selectedProject: externalSelectedProject, setSelectedProje
                   </p>
 
                   <div className="mt-auto flex justify-end">
-                    <div className="relative group">
-                      <div className="absolute -inset-1 rounded-full opacity-0 group-hover:opacity-100 bg-gradient-to-r from-blue-400 to-indigo-400 blur-md transition-all duration-500"></div>
+                    <button
+                      type="button"
+                      className="web-project-icon web-project-icon--telescope"
+                      aria-label="Open StarryNight"
+                      onFocus={() => setActiveCard("telescope")}
+                      onClick={() => setActiveProject("starrynight")}
+                    >
+                      <img src={telescope} alt="" aria-hidden="true" className="web-project-icon__aura" />
                       <img
                         src={telescope}
-                        alt="Telescope"
-                        onClick={() => setActiveProject("starrynight")}
-                        className="w-[163px] h-[181px] object-contain relative z-10 transition-transform duration-300 group-hover:scale-110"
+                        alt=""
+                        className="web-project-icon__image"
                       />
-                      <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        {Array.from({ length: 6 }).map((_, i) => (
-                          <div
+                        {[{ x: 9, y: 16 }, { x: 77, y: 9 }, { x: 91, y: 47 }, { x: 16, y: 69 }, { x: 68, y: 82 }].map((star, i) => (
+                          <span
                             key={i}
-                            className="absolute w-1 h-1 bg-white rounded-full animate-ping"
+                            aria-hidden="true"
+                            className="web-project-icon__star"
                             style={{
-                              top: `${Math.random() * 100}%`,
-                              left: `${Math.random() * 100}%`,
-                              animationDelay: `${Math.random() * 2}s`,
-                              animationDuration: `${1 + Math.random() * 2}s`,
+                              top: `${star.y}%`,
+                              left: `${star.x}%`,
+                              animationDelay: `${i * -0.7}s`,
+                              animationDuration: `${2.4 + i * 0.35}s`,
                             }}
                           />
                         ))}
-                      </div>
-                    </div>
+                    </button>
                   </div>
                 </div>
-              </motion.div>
+              </Motion.div>
 
               {/* Rocket Card */}
-              <motion.div
+              <Motion.div
                 variants={cardVariant}
                 custom={0}
                 className={`absolute ${
@@ -235,39 +231,31 @@ const Waterfall2 = ({ selectedProject: externalSelectedProject, setSelectedProje
                   </p>
 
                   <div className="mt-auto flex justify-end">
-                    <div className="relative group">
-                      <div className="absolute -inset-1 rounded-full opacity-0 group-hover:opacity-100 bg-gradient-to-r from-purple-400 to-pink-400 blur-md transition-all duration-500"></div>
+                    <button
+                      type="button"
+                      className="web-project-icon web-project-icon--rocket"
+                      aria-label="Open Animated Comic"
+                      onFocus={() => setActiveCard("rocket")}
+                      onClick={() => setActiveProject("animatedcomic")}
+                    >
+                      <span aria-hidden="true" className="web-project-icon__exhaust" />
+                      <img src={rocket} alt="" aria-hidden="true" className="web-project-icon__aura" />
                       <img
                         src={rocket}
-                        alt="Rocket"
-                        onClick={() => setActiveProject("animatedcomic")}
-                        className="w-[151px] h-[166px] object-contain relative z-10 transition-transform duration-300 group-hover:scale-110"
+                        alt=""
+                        className="web-project-icon__image"
                       />
-                      <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        {Array.from({ length: 6 }).map((_, i) => (
-                          <div
-                            key={i}
-                            className="absolute w-1 h-1 bg-white rounded-full animate-ping"
-                            style={{
-                              top: `${Math.random() * 100}%`,
-                              left: `${Math.random() * 100}%`,
-                              animationDelay: `${Math.random() * 2}s`,
-                              animationDuration: `${1 + Math.random() * 2}s`,
-                            }}
-                          />
-                        ))}
-                      </div>
-                    </div>
+                    </button>
                   </div>
                 </div>
-              </motion.div>
+              </Motion.div>
             </div>
-          </motion.div>
+          </Motion.div>
         </div>
       </div>
 
       {/* CSS for stars */}
-      <style jsx>{`
+      <style>{`
         .stars-background {
           background-image: radial-gradient(
               2px 2px at 20px 30px,
